@@ -33,7 +33,6 @@ exec zsh               # restart your shell
 | Target        | Action |
 |---------------|--------|
 | `homebrew`    | Installs Homebrew if missing; puts it on PATH. |
-| `brew-taps`   | Taps **and `brew trust`s** the custom tap `dex4er/tap` (modern Homebrew blocks untrusted taps). |
 | `brew-bundle` | Installs everything in the `Brewfile`. |
 | `omz`         | Installs oh-my-zsh and clones `powerlevel10k`, `zsh-autosuggestions`, `zsh-syntax-highlighting` into `~/.oh-my-zsh/custom`. |
 | `stow`        | Symlinks all config modules into `$HOME` (backing up any pre-existing real files to `~/.dotfiles-backup-<timestamp>/`). |
@@ -46,6 +45,7 @@ exec zsh               # restart your shell
   Run it after `gh auth login`. If `gh` lacks the required scope it prints the
   `gh auth refresh -h github.com -s admin:public_key` hint.
 - `make update` — `brew update && brew upgrade`.
+- `make brew-check` — report drift: Brewfile packages missing here, and installed packages missing from the Brewfile. Changes nothing.
 - Individual pieces can be run on their own, e.g. `make stow`, `make omz`, `make brew-bundle`.
 
 ## Manual installation
@@ -80,15 +80,15 @@ Stow packages linked into `$HOME`:
 
 ## Notes & caveats
 
-- **Casks needing admin rights** (e.g. `wifiman`) prompt for your `sudo` password during
+- **Casks needing admin rights** (e.g. `nordvpn`) prompt for your `sudo` password during
   `brew-bundle`. If `make install` ran unattended and one failed, re-run `make brew-bundle`
   in an interactive terminal.
 - **MDM-managed apps** (e.g. `1password`, `jetbrains-toolbox`) may already be installed by
   your organization. Homebrew's post-install `chmod` step can then "fail" even though the app
   is present and usable — safe to ignore.
-- **`tf`** (the terraform wrapper cask from `dex4er/tap`) calls a `terraform` binary at
-  runtime. `asdf` is installed; add a terraform version via asdf (or install `terraform`
-  separately) if you use it.
+- **Terraform** comes from `tfenv`: `tfenv install` picks the version from a repo's
+  `.terraform-version` (or `tfenv install latest && tfenv use latest`). `tf` is the
+  oh-my-zsh alias for `terraform`.
 - **`claude/.claude/settings.json` is a symlink**, and Claude Code writes runtime settings
   through it. `make git-filters` installs a jq clean filter that drops model/effort keys on
   `git add`, so per-machine model choices don't conflict.

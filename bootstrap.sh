@@ -64,7 +64,7 @@ Bootstrap complete. A few manual follow-ups:
 
   3. Restart your shell:  exec zsh
 
-  Casks that need admin rights (e.g. wifiman) may have prompted for
+  Casks that need admin rights (e.g. nordvpn) may have prompted for
   your password; if any failed while unattended, re-run: make brew-bundle
 ──────────────────────────────────────────────
 EOF
