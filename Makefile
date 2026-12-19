@@ -1,5 +1,5 @@
 SHELL := /usr/bin/env bash
-.PHONY: all install homebrew update brew-taps brew-bundle omz stow git-filters local-config git-local zsh-local ssh-key
+.PHONY: all install homebrew update brew-check brew-bundle omz stow git-filters local-config git-local zsh-local ssh-key
 
 DOTFILES_DIR   := $(CURDIR)
 # Resolve brew even when /opt/homebrew/bin isn't on PATH yet (fresh Apple Silicon Mac).
@@ -8,7 +8,6 @@ STOW_MODULES   := zsh git ghostty ssh zed claude raycast
 OMZ_DIR        := $(HOME)/.oh-my-zsh
 ZSH_CUSTOM_DIR := $(HOME)/.oh-my-zsh/custom
 BACKUP_DIR     := $(HOME)/.dotfiles-backup-$(shell date +%Y%m%d-%H%M%S)
-CUSTOM_TAPS    := dex4er/tap
 
 all: install
 
@@ -42,22 +41,20 @@ update:
 	@eval "$$($(BREW) shellenv)"; \
 	brew update && brew upgrade && echo "✓ Homebrew updated"
 
-brew-taps:
-	@echo "==> Trusting custom Homebrew taps"
+# Report drift between the Brewfile and what is installed (changes nothing).
+brew-check:
 	@eval "$$($(BREW) shellenv)"; \
-	for t in $(CUSTOM_TAPS); do \
-		brew tap "$$t" >/dev/null 2>&1 || true; \
-		brew trust "$$t" >/dev/null 2>&1 || true; \
-		echo "  -> $$t"; \
-	done; \
-	echo "✓ Custom taps trusted"
+	echo "==> Missing from this Mac (in Brewfile):"; \
+	brew bundle check --verbose --no-upgrade --file="$(DOTFILES_DIR)/Brewfile" || true; \
+	echo "==> Installed but not in Brewfile:"; \
+	brew bundle cleanup --file="$(DOTFILES_DIR)/Brewfile" || true
 
-brew-bundle: brew-taps
+brew-bundle:
 	@echo "==> Installing packages from Brewfile"
 	@if [ ! -f "$(DOTFILES_DIR)/Brewfile" ]; then echo "✗ Brewfile not found"; exit 1; fi
 	@eval "$$($(BREW) shellenv)"; \
 	brew bundle install --file="$(DOTFILES_DIR)/Brewfile" \
-		|| echo "⚠ Some packages failed (e.g. casks needing sudo like wifiman, or MDM-managed apps). Re-run in a terminal or install those manually."; \
+		|| echo "⚠ Some packages failed (e.g. casks needing sudo like nordvpn, or MDM-managed apps). Re-run in a terminal or install those manually."; \
 	echo "✓ brew bundle finished"
 
 omz:

@@ -1,9 +1,4 @@
 # ============================================================================
-# Taps
-# ============================================================================
-tap "dex4er/tap"
-
-# ============================================================================
 # System Utilities
 # ============================================================================
 brew "mas"                 # Mac App Store command line interface
@@ -25,35 +20,37 @@ brew "fd"                  # Simple, fast and user-friendly alternative to find
 brew "ripgrep"             # Fast grep alternative
 brew "htop"                # Improved top (interactive process viewer)
 brew "jq"                  # Lightweight and flexible command-line JSON processor
+brew "unar"                # Unarchiver for many formats
+brew "b2-tools"            # Backblaze B2 CLI
 brew "witr"                # Why is this running?
 
 # ============================================================================
 # Version Control & Development Tools
 # ============================================================================
 brew "git"                 # Version control system
+brew "git-lfs"             # Git LFS (filter enabled in git/.config/git/config)
+brew "direnv"              # Per-directory env (hooked in zsh/plugins.zsh)
 brew "gh"                  # GitHub CLI
-brew "act"                 # Run GitHub Actions locally
 brew "pre-commit"          # Git pre-commit hook framework
 brew "neovim"              # Vim-fork focused on extensibility and usability
-brew "asdf"                # Multiple runtime version manager
-brew "aider"               # AI pair programming tool
-brew "mods"                # AI CLI tools
 brew "herdr"               # Agent multiplexer that lives in your terminal
-brew "hurl"                # HTTP testing and debugging
 brew "jira-cli"            # Jira command-line interface
 
 # ============================================================================
 # Go Development
 # ============================================================================
 brew "go"                  # Open source programming language
+brew "uv"                  # Python package/project manager
+brew "pnpm"                # Node package manager
+brew "rust"                # Rust toolchain
 brew "golangci-lint"       # Go linters aggregator
 brew "delve"               # Go debugger (DAP)
-brew "mockery"             # Mock code autogenerator for Go
 
 # ============================================================================
 # gRPC & Protocol Buffers
 # ============================================================================
 brew "protobuf"            # Protocol buffers
+brew "buf"                 # Protobuf tooling (formatter used by Zed)
 brew "protoc-gen-go"       # Go plugin for protobuf compiler
 brew "protoc-gen-go-grpc"  # Go gRPC plugin for protobuf compiler
 brew "grpcurl"             # Command-line tool for interacting with gRPC servers
@@ -64,16 +61,16 @@ brew "grpcurl"             # Command-line tool for interacting with gRPC servers
 brew "kubernetes-cli"      # Kubernetes command-line interface
 brew "kubectx"             # Tool for switching between k8s contexts
 brew "k9s"                 # Terminal UI to interact with Kubernetes
-brew "minikube"            # Run a Kubernetes cluster locally
 brew "helm"                # Kubernetes package manager
-brew "kustomize"           # Template-free customization of Kubernetes YAML manifests
-brew "kubeseal"            # Kubernetes controller and tool for sealed secrets
 cask "openlens"            # Kubernetes IDE
 
 # ============================================================================
 # Infrastructure & DevOps
 # ============================================================================
-cask "dex4er/tap/tf"       # Terraform wrapper with reduced verbosity and enhanced shell compatibility
+cask "gcloud-cli"          # Google Cloud CLI
+brew "openssl@3"           # Runtime dep of gcloud-cli (brew autoremove ignores cask deps)
+cask "aws-vault-binary"    # AWS credentials vault
+brew "tfenv"               # Terraform version manager (provides `terraform`)
 brew "terraform-ls"        # Terraform language server (for Zed extension)
 
 # ============================================================================
@@ -91,31 +88,30 @@ brew "postgresql@18"         # Object-relational database system
 # ----------------------------------------------------------------------------
 # Terminals
 # ----------------------------------------------------------------------------
-cask "warp"                          # Rust-based terminal
 cask "ghostty"                       # Fast terminal emulator
 
 # ----------------------------------------------------------------------------
 # Browsers
 # ----------------------------------------------------------------------------
-cask "arc"                           # Web browser
+cask "zen"                           # Web browser (main)
+cask "google-chrome"                 # Web browser
+cask "firefox"                       # Web browser
 
 # ----------------------------------------------------------------------------
 # Development Tools & IDEs
 # ----------------------------------------------------------------------------
-cask "visual-studio-code"            # VS Code
 cask "zed"                           # High-performance, multiplayer code editor
 cask "jetbrains-toolbox"             # JetBrains tools manager
-cask "postman"                       # API development environment
 cask "mongodb-compass"               # MongoDB GUI
+cask "orbstack"                      # Docker/Linux VMs (Include in ssh/.ssh/config)
 # cask "docker"                      # App to build and share containerized applications
 
 # ----------------------------------------------------------------------------
 # AI Tools
 # ----------------------------------------------------------------------------
 cask "claude"                        # Claude AI assistant
-cask "claude-code"                   # Claude Code
-cask "superwhisper"                  # AI voice input
-cask "deepl"                         # AI translator
+cask "chatgpt"                       # ChatGPT desktop
+cask "granola"                       # AI meeting notes
 
 # ----------------------------------------------------------------------------
 # Productivity
@@ -130,8 +126,11 @@ cask "1password"                   # Password manager
 # Communication
 # ----------------------------------------------------------------------------
 cask "telegram"                      # Messaging app with a focus on speed and security
+cask "discord"                       # Voice and text chat
+mas "Mattermost", id: 1614666244
+mas "WhatsApp", id: 310633997
 # cask "slack"                       # Team communication and collaboration software
-# cask "zoom"                        # Video communication and virtual meeting platform
+cask "zoom"                          # Video communication and virtual meeting platform
 
 # ----------------------------------------------------------------------------
 # Entertainment
@@ -141,14 +140,36 @@ cask "spotify"                       # Music streaming service
 # ----------------------------------------------------------------------------
 # System Utilities
 # ----------------------------------------------------------------------------
-cask "bartender"                     # Menu bar icon organizer
 cask "thaw"                          # Menu bar manager (Ice fork)
 cask "aldente"                       # macOS battery saver
+cask "nordvpn"                       # VPN
+mas "Magnet", id: 441258766           # Window manager
+mas "The Unarchiver", id: 425424353
+
+# ----------------------------------------------------------------------------
+# Mac App Store
+# ----------------------------------------------------------------------------
+mas "Pages", id: 409201541
+mas "Numbers", id: 409203825
+mas "Keynote", id: 409183694
+mas "Microsoft Word", id: 462054704
+mas "Microsoft PowerPoint", id: 462062816
+mas "Microsoft Outlook", id: 985367838
+mas "TestFlight", id: 899247664
+mas "AusweisApp", id: 948660805
+mas "Brother iPrint&Scan", id: 1193539993
 cask "pearcleaner"                   # Cleaner for macOS
 cask "lunar"                         # Brightness control for macOS
-cask "brisync"                       # Brightness control for external displays
-cask "wifiman"                       # Ubiquiti WiFi manager
 brew "mole"                          # Deep clean and optimize your Mac.
+
+# ----------------------------------------------------------------------------
+# Hardware: 3D printing / Android
+# ----------------------------------------------------------------------------
+cask "orcaslicer"                    # 3D printer slicer
+cask "ultimaker-cura"                # 3D printer slicer
+cask "openscad@snapshot"             # Programmable CAD
+cask "android-platform-tools"        # adb / fastboot
+cask "openmtp"                       # Android file transfer
 
 # ----------------------------------------------------------------------------
 # Fonts

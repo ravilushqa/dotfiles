@@ -10,7 +10,6 @@ plugins=(
     git
     zsh-autosuggestions
     zsh-syntax-highlighting
-    fzf
     command-not-found
     golang
     eza
@@ -36,11 +35,6 @@ fi
 if command -v direnv &> /dev/null; then
   eval "$(direnv hook zsh)"
 fi
-
-autoload -U compinit; compinit
-
-# tf wrapper - reuse terraform completions
-compdef _terraform tf
 
 if [ -z "$DISABLE_ZOXIDE" ] && command -v zoxide &> /dev/null; then
     eval "$(zoxide init zsh)"

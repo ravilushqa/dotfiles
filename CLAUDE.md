@@ -1,7 +1,7 @@
 # CLAUDE.md — dotfiles
 
 GNU Stow + Homebrew macOS dotfiles. Entry points: `bootstrap.sh` (cold start) and `make install`
-(homebrew → brew-taps → brew-bundle → omz → stow → local-config). See README for targets.
+(homebrew → brew-bundle → omz → stow → local-config). See README for targets.
 
 ## Gotchas
 - **Secret-read hook blocks Bash commands containing secret-file patterns** (`*.local`,
@@ -18,6 +18,5 @@ GNU Stow + Homebrew macOS dotfiles. Entry points: `bootstrap.sh` (cold start) an
   `~/.claude/CLAUDE.local.md` (imported from the tracked `CLAUDE.md`).
 
 ## Conventions
-- Custom tap `dex4er/tap` needs `brew trust` — handled by `make brew-taps`.
 - `make stow` backs up conflicting real files to `~/.dotfiles-backup-<ts>/` (no `--adopt`).
 - Recipes must resolve brew via `$(BREW)` + `eval "$$($(BREW) shellenv)"` (PATH isn't set on a fresh Mac).

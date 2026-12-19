@@ -46,11 +46,11 @@ reload() {
 claude-vault() { ( cd "$HOME/Sync/obsidian" && claude "$@" ) }
 
 # Work mode: focused code work in one repo, with the vault attached for
-# memory/skills. Usage: claude-work [repo]   (default: dh-adtech-campaigns)
+# memory/skills. Usage: claude-work <repo> [claude args...]
 claude-work() {
-    local repo="${1:-dh-adtech-campaigns}"
-    local dir="$HOME/projects/$repo"
+    (( $# )) || { echo "usage: claude-work <repo under ~/projects> [claude args...]" >&2; return 1; }
+    local dir="$HOME/projects/$1"
     [[ -d "$dir" ]] || { echo "claude-work: no such repo: $dir" >&2; return 1; }
-    (( $# )) && shift
+    shift
     ( cd "$dir" && claude --add-dir "$HOME/Sync/obsidian" "$@" )
 }
