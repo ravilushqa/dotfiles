@@ -13,7 +13,7 @@ GNU Stow + Homebrew macOS dotfiles. Entry points: `bootstrap.sh` (cold start) an
 - **`claude/.claude/settings.json` is a stow symlink the running app writes.** A git clean filter
   (`make git-filters`, `.gitattributes`) strips `model`/`effortLevel`/`modelSettings`/`feedbackSurveyState`
   on `git add`; other app-written keys can still drift — don't sweep that into unrelated commits.
-- **`claude` is stowed with `--no-folding`**: `~/.claude/{skills,agents,commands}` are real dirs.
+- **`claude` and `rex` are stowed with `--no-folding`** (`~/.config/rex` also holds host IDs, ssh keys and a socket that must never land in the repo): `~/.claude/{skills,agents,commands}` are real dirs.
   In repo = synced; placed directly in `~/.claude/...` = machine-local. Same for
   `~/.claude/CLAUDE.local.md` (imported from the tracked `CLAUDE.md`).
 

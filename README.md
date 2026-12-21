@@ -65,6 +65,7 @@ Stow packages linked into `$HOME`:
 - **ssh** — `~/.ssh/config` (default identity `~/.ssh/id_ed25519`)
 - **ghostty**, **zed** — terminal / editor config
 - **claude** — Claude Code config (`~/.claude/`)
+- **rex** — Rex terminal config (`~/.config/rex/`: `init.lua` keybindings, `agents.lua`/`agents.sh` agent dashboards). Only these files are synced; host IDs, keys and sockets in that dir stay machine-local
 - **raycast** — Raycast Script Commands (`~/.config/raycast/scripts/`), e.g. `refine.sh` (reads `OPENAI_API_KEY` / `REFINE_MODEL` from env or `~/.zshrc.local`)
 
 ## Customization
